@@ -1,0 +1,1105 @@
+:root {
+    --cjc-red: #e21e26;
+    --dark-bg: #1a1a1a;
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+    --header-height: 70px;
+    --sidebar-width: 350px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Prevent body scrolling */
+    position: fixed;
+    /* Fix position */
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('your-library-image.jpg') center/cover;
+    z-index: -1;
+}
+
+/* Top Navigation - Fixed height */
+.top-nav {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 0.5rem 2rem;
+    color: white;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--header-height);
+    min-height: var(--header-height);
+    flex-shrink: 0;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    height: 45px;
+    /* Slightly smaller */
+    width: auto;
+}
+
+.text-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-name {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+.office {
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Navigation Buttons */
+.nav-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.icon-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Admin Button */
+.admin-btn {
+    background: var(--cjc-red);
+    color: white;
+}
+
+.admin-btn:hover {
+    background: #c41a21;
+    transform: scale(1.05);
+}
+
+/* ===== ADMIN MODAL - NO SCROLL ===== */
+#adminModal .modal-content {
+    max-width: 380px;
+    width: 90%;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+#adminModal h2 {
+    color: var(--text-main);
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-form .form-group label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.admin-form .form-group input {
+    padding: 10px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    height: 40px;
+}
+
+.admin-form .submit-btn {
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 1rem;
+    margin-top: 5px;
+    height: 44px;
+}
+
+#adminModal .close-btn {
+    top: 15px;
+    right: 18px;
+    font-size: 24px;
+}
+
+/* Style for disabled program dropdown when no college selected */
+#program:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+/* Style for dropdown options */
+#program option {
+    padding: 8px;
+}
+
+#program option:first-child {
+    color: #999;
+    font-style: italic;
+}
+
+/* Sign Out Button */
+.signout-btn {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.signout-btn:hover {
+    border-color: white;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Main Container - Takes remaining height */
+.login-container {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    /* Prevent scrolling */
+    height: calc(100vh - var(--header-height));
+}
+
+/* Login Card - Full height */
+.login-card {
+    background: white;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.9)),
+        url('/assets/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    /* Prevent internal scrolling */
+}
+
+/* Left Main Section */
+.login-main {
+    flex: 1;
+    padding: 30px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 700px;
+    margin: 0 auto;
+    background: transparent;
+    height: 100%;
+    overflow-y: auto;
+    /* Allow scrolling ONLY if absolutely necessary */
+}
+
+/* Hide scrollbar but keep functionality */
+.login-main::-webkit-scrollbar {
+    width: 4px;
+}
+
+.login-main::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.login-main::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+/* Header Text */
+.header-text {
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 3px;
+    min-height: 1.2em;
+    line-height: 1.2;
+}
+
+.highlight {
+    color: var(--cjc-red);
+}
+
+.date-time {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* Scan Area - Compact but visible */
+.scan-area {
+    border: 2px dashed #dfe6e9;
+    border-radius: 12px;
+    padding: 20px 30px;
+    text-align: center;
+    background: #f9f9f9;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    /* Prevent shrinking */
+}
+
+.scan-icon {
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+.scan-title-container {
+    margin-bottom: 10px;
+}
+
+.scan-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.scan-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.scanner-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 4px 15px;
+    border-radius: 50px;
+    background: #f0f0f0;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-indicator.connected {
+    background: #27ae60;
+    box-shadow: 0 0 5px #27ae60;
+}
+
+.status-indicator.disconnected {
+    background: #e74c3c;
+    box-shadow: 0 0 5px #e74c3c;
+}
+
+.status-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.scanner-instructions {
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    width: 100%;
+    max-width: 450px;
+    font-size: 0.85rem;
+}
+
+.instruction-message {
+    font-size: 1rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.instruction-detail {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #e0e0e0;
+    text-align: left;
+    line-height: 1.4;
+}
+
+.instruction-detail strong {
+    color: var(--text-main);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.85rem;
+}
+
+.instruction-detail br {
+    display: none;
+    /* Remove line breaks for compact view */
+}
+
+/* Make troubleshooting more compact */
+.instruction-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.instruction-detail br+br {
+    display: none;
+}
+
+/* Divider */
+.divider {
+    text-align: center;
+    margin: 15px 0;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #dfe6e9;
+}
+
+.divider span {
+    background: white;
+    padding: 0 12px;
+    position: relative;
+    color: #b2bec3;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 0.8rem;
+}
+
+/* Input Group */
+.input-group {
+    flex-shrink: 0;
+}
+
+input[type="text"]:not(#admin-username) {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.signup-text {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.signup-text a {
+    color: var(--cjc-red);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Right Sidebar - Fixed width, full height */
+.profile-sidebar {
+    width: var(--sidebar-width);
+    background: var(--cjc-red);
+    padding: 30px 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.avatar-container {
+    margin-bottom: 20px;
+}
+
+.avatar-placeholder {
+    width: 120px;
+    height: 120px;
+    background: white;
+    border-radius: 20px;
+    margin: 0 auto;
+}
+
+.profile-info {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.info-block {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.info-block label {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.status-badge {
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Scan Tip */
+.scan-tip {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.scan-tip svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+/* Modal Styles - Keep as is but ensure they fit */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Sign Up Modal specific */
+.signup-modal-content {
+    max-width: 600px;
+    padding: 25px;
+}
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Form row for compact layout */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.form-group {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    font-size: 0.75rem;
+    margin-bottom: 3px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
+/* Profile picture section in modal */
+.profile-picture-section {
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.profile-picture-container {
+    width: 100px;
+    height: 100px;
+}
+
+.camera-controls {
+    gap: 8px;
+}
+
+.camera-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+
+/* Camera overlay active state */
+.camera-active .profile-preview {
+    display: none;
+}
+
+.camera-active .camera-overlay {
+    display: block;
+}
+
+/* Camera feed styling */
+.camera-feed {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Ensure modals are above everything */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ===== SIGN UP MODAL STYLES - NO SCROLL ===== */
+.signup-modal-content {
+    max-width: 700px;
+    width: 90%;
+    padding: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    max-height: 90vh;
+    /* Limit to 90% of viewport height */
+    display: flex;
+    flex-direction: column;
+}
+
+.signup-modal-content h2 {
+    background: var(--cjc-red);
+    color: white;
+    margin: 0;
+    padding: 15px 25px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-align: left;
+    flex-shrink: 0;
+    /* Prevent header from shrinking */
+}
+
+.signup-form {
+    padding: 20px 25px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    /* Allow scrolling ONLY if content overflows */
+    flex: 1;
+    /* Take remaining space */
+}
+
+/* Hide scrollbar but keep functionality */
+.signup-form::-webkit-scrollbar {
+    width: 4px;
+}
+
+.signup-form::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.signup-form::-webkit-scrollbar-thumb {
+    background: var(--cjc-red);
+    border-radius: 4px;
+}
+
+/* Profile Picture Section - Compact */
+.profile-picture-section {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 5px;
+    border: 1px solid #eef2f6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    /* Prevent shrinking */
+}
+
+.profile-picture-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+}
+
+.profile-preview {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    display: none;
+    border: 3px solid var(--cjc-red);
+}
+
+.camera-feed {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-active .profile-preview {
+    display: none;
+}
+
+.camera-active .camera-overlay {
+    display: block;
+}
+
+.camera-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.camera-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+    border: 1.5px solid var(--cjc-red);
+    color: var(--cjc-red);
+}
+
+.camera-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+.camera-btn:hover {
+    background: var(--cjc-red);
+    color: white;
+}
+
+.default-btn {
+    border: 1.5px solid #64748b;
+    color: #64748b;
+}
+
+.default-btn:hover {
+    background: #64748b;
+    border-color: #64748b;
+    color: white;
+}
+
+.camera-status {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 5px;
+    text-align: center;
+}
+
+/* Form Layout - Compact */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Form Groups - Compact */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.form-group label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.required {
+    color: var(--cjc-red);
+    margin-left: 2px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 8px 10px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    background: white;
+    color: #1e293b;
+    height: 36px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--cjc-red);
+    box-shadow: 0 0 0 2px rgba(226, 30, 38, 0.1);
+}
+
+/* Select Dropdown */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+    padding-right: 30px;
+}
+
+/* Terms Group - Compact */
+.terms-group {
+    margin-top: 5px;
+    padding-top: 10px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: #334155;
+}
+
+.checkbox-container input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+}
+
+.terms-link {
+    color: var(--cjc-red);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+/* Submit Button - Compact */
+.signup-submit {
+    background: var(--cjc-red);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(226, 30, 38, 0.2);
+    flex-shrink: 0;
+    /* Prevent button from shrinking */
+    height: 40px;
+}
+
+.signup-submit:hover {
+    background: #c41a21;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(226, 30, 38, 0.25);
+}
+
+/* Close Button */
+.signup-modal-content .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: white;
+    font-size: 28px;
+    font-weight: 300;
+    opacity: 0.9;
+    z-index: 10;
+    line-height: 1;
+}
+
+.signup-modal-content .close-btn:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+/* Ensure modal fits in small screens */
+@media (max-height: 700px) {
+    .signup-modal-content {
+        max-height: 95vh;
+    }
+
+    .profile-picture-section {
+        padding: 10px;
+    }
+
+    .profile-picture-container {
+        width: 80px;
+        height: 80px;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 6px 8px;
+        height: 32px;
+        font-size: 0.8rem;
+    }
+
+    .signup-form {
+        padding: 15px 20px;
+        gap: 8px;
+    }
+
+    .camera-btn {
+        padding: 4px 10px;
+        font-size: 0.75rem;
+    }
+}
+
+/* For very short screens, enable minimal scrolling */
+@media (max-height: 600px) {
+    .signup-form {
+        overflow-y: auto;
+    }
+}
+
+/* Animation */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.signup-modal-content {
+    animation: modalFadeIn 0.2s ease-out;
+}
+
+/* Scanner state animations */
+@keyframes pulse-red {
+    0% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.2);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(231, 76, 60, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+    }
+}
+
+.scan-area.scanner-error {
+    animation: pulse-red 2s infinite;
+}
+
+/* Responsive adjustments for very small screens */
+@media (max-width: 1024px) {
+    :root {
+        --sidebar-width: 300px;
+    }
+
+    .login-main {
+        padding: 20px 30px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 900px) {
+    :root {
+        --sidebar-width: 280px;
+    }
+
+    .scan-area {
+        padding: 15px 20px;
+    }
+
+    .scan-title {
+        font-size: 1.3rem;
+    }
+}
+
+/* Ensure typing animation fits */
+.typing-container {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.typing-text {
+    display: inline-block;
+    overflow: hidden;
+    border-right: 3px solid var(--cjc-red);
+    white-space: nowrap;
+    margin: 0;
+    width: 0;
+    animation:
+        typing 3s steps(25, end) forwards,
+        blink-caret 0.75s step-end infinite;
+    font-size: inherit;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink-caret {
+
+    from,
+    to {
+        border-color: transparent;
+    }
+
+    50% {
+        border-color: var(--cjc-red);
+    }
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIRC Login | Cor Jesu College</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <header class="top-nav">
+        <div class="logo-section">
+            <img src="/assets/cjclogo.png" alt="CJC Logo" class="logo">
+            <div class="text-container">
+                <span class="brand-name">COR JESU COLLEGE</span>
+                <span class="office">Learning and Information Resource Center</span>
+            </div>
+        </div>
+        <div class="nav-buttons">
+            <button class="icon-btn admin-btn" onclick="openAdminModal()" title="Admin Sign In">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                    <polyline points="10 17 15 12 10 7"></polyline>
+                    <line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+            </button>
+            <button class="icon-btn signout-btn" onclick="handleSignOut()" title="Sign Out">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="login-container">
+        <div class="login-card">
+            <section class="login-main">
+                <div class="header-text">
+                    <h1 class="typing-container">
+                        <span class="typing-text">Welcome to <span class="highlight">LIRC,</span><span
+                                class="higlight-cjc"> Cor Jesians!</span></span>
+                    </h1>
+                    <p class="date-time">February 17, 2026 | 9:49 am</p>
+                </div>
+
+                <div class="scan-area" id="scanArea">
+                    <div class="scan-icon">📷</div>
+                    <div class="scan-title-container">
+                        <span class="scan-title" id="scanTitle">Not Ready to Scan</span>
+                        <span class="scan-subtitle" id="scanSubtitle">No scanner detected</span>
+                    </div>
+                    <div class="scanner-status" id="scannerStatus">
+                        <span class="status-indicator disconnected"></span>
+                        <span class="status-text">Scanner Disconnected</span>
+                    </div>
+                    <div class="scanner-instructions" id="scannerInstructions">
+                        <div class="instruction-message error">
+                            <strong>⚠ No Barcode Scanner Detected</strong>
+                        </div>
+                        <p class="instruction-detail">
+                            Please connect a barcode scanner to start scanning.<br><br>
+                            <strong>Troubleshooting:</strong><br>
+                            • Check if the scanner is properly connected via USB<br>
+                            • Ensure the scanner is powered on<br>
+                            • Try unplugging and reconnecting the scanner<br>
+                            • Contact IT support if the issue persists
+                        </p>
+                    </div>
+                </div>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="manualEntry" placeholder="Enter name / ID number here">
+                    <p class="signup-text">Don't have an Account? <a href="#"
+                            onclick="openSignupModal(); return false;">Sign Up</a></p>
+                </div>
+            </section>
+
+            <section class="profile-sidebar">
+                <div class="avatar-container">
+                    <img id="sidebarAvatar" class="avatar-placeholder"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 24 24' fill='%23ffffff44'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M12 14c-4 0-6 2-6 4h12c0-2-2-4-6-4z'/%3E%3C/svg%3E"
+                        alt="Student Avatar">
+                </div>
+                <div class="profile-info">
+                    <div class="info-block">
+                        <label>NAME</label>
+                        <p class="info-value">---</p>
+                    </div>
+                    <div class="info-block">
+                        <label>YEAR & PROGRAM</label>
+                        <p class="info-value">---</p>
+                    </div>
+                </div>
+                <div class="status-badge">Awaiting Scan...</div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAdminModal()">&times;</span>
+            <h2>Admin Sign In</h2>
+            <form class="admin-form">
+                <div class="form-group">
+                    <label for="admin-username">Username</label>
+                    <input type="text" id="admin-username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content signup-modal-content">
+            <span class="close-btn" onclick="closeSignupModal()">&times;</span>
+            <h2>Student Sign Up</h2>
+
+            <form id="signupForm" class="signup-form">
+                <!-- Profile Picture Section -->
+                <div class="profile-picture-section">
+                    <div class="profile-picture-container">
+                        <img id="profilePreview"
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 24 24' fill='%23e0e0e0'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M12 14c-4 0-6 2-6 4h12c0-2-2-4-6-4z'/%3E%3C/svg%3E"
+                            alt="Profile Preview" class="profile-preview">
+                        <div class="camera-overlay" id="cameraOverlay">
+                            <video id="cameraFeed" class="camera-feed" autoplay playsinline></video>
+                            <canvas id="photoCanvas" class="photo-canvas" style="display: none;"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="camera-controls">
+                        <button type="button" class="camera-btn" id="startCameraBtn" onclick="startCamera()">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path
+                                    d="M12 6c-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z" />
+                                <circle cx="12" cy="12" r="2" />
+                                <path
+                                    d="M20 4h-3.2L15 2H9L7.2 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h4.1l1.8-2h4.2l1.8 2H20v12z" />
+                            </svg>
+                            Take Photo
+                        </button>
+                        <button type="button" class="camera-btn default-btn" id="useDefaultBtn"
+                            onclick="setDefaultProfile()">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path
+                                    d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                            </svg>
+                            Default Picture
+                        </button>
+                    </div>
+                    <p class="camera-status" id="cameraStatus"></p>
+                </div>
+
+                <!-- Student ID -->
+                <div class="form-group">
+                    <label for="student-id">Student ID <span class="required">*</span></label>
+                    <input type="text" id="student-id" placeholder="e.g., 2024-0001" required>
+                </div>
+
+                <!-- Name Fields -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first-name">First Name <span class="required">*</span></label>
+                        <input type="text" id="first-name" placeholder="Enter first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="middle-name">Middle Name</label>
+                        <input type="text" id="middle-name" placeholder="Enter middle name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="last-name">Last Name <span class="required">*</span></label>
+                        <input type="text" id="last-name" placeholder="Enter last name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="suffix">Suffix</label>
+                        <input type="text" id="suffix" placeholder="e.g., Jr., III">
+                    </div>
+                </div>
+
+                <!-- College Dropdown -->
+                <div class="form-group">
+                    <label for="college">College <span class="required">*</span></label>
+                    <select id="college" required>
+                        <option value="" disabled selected>Select your college</option>
+                        <option value="CABE">CABE - College of Accountancy, Business and Economics</option>
+                        <option value="CCIS">CCIS - College of Computing and Information Sciences</option>
+                        <option value="CEDAS">CEDAS - College of Education, Arts and Sciences</option>
+                        <option value="CHS">CHS - College of Health Sciences</option>
+                        <option value="COE">COE - College of Engineering</option>
+                        <option value="CSP">CSP - College of Special Programs</option>
+                    </select>
+                </div>
+
+                <!-- Program/Year Level (Optional for now) -->
+                <!-- Program/Year Level -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="program">Program <span class="required">*</span></label>
+                        <select id="program" required>
+                            <option value="" disabled selected>First select your college</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="year-level">Year Level <span class="required">*</span></label>
+                        <select id="year-level" required>
+                            <option value="" disabled selected>Select year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                            <option value="5">5th Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="form-group terms-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#" class="terms-link">Terms and Conditions</a> and <a href="#"
+                            class="terms-link">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn signup-submit">Register Student</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="libs/quagga.min.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/scanner.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
